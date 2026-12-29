@@ -1,10 +1,13 @@
 
+
+
+      
 <!DOCTYPE html>
 <html lang="am">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>አድማስ ሱቅ | ሀዋሳ</title>
+  <title>🛒 አድማስ ሱቅ | ☕ Coffee Atoote (ሀዋሳ)</title>
   <style>
     :root {
       --bg: #f5f7f6;
@@ -14,12 +17,14 @@
       --accent: #157347;
       --accent-soft: #e6f4ec;
       --border: #dce5e0;
-      --danger-bg: #fff1f2;
-      --danger-border: #fecdd3;
-      --danger-ink: #9f1239;
       --warn-bg: #fffbeb;
       --warn-border: #fde68a;
       --warn-ink: #92400e;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+      --info-ink: #1e40af;
+      --welcome-bg: #f0fdf4;
+      --welcome-border: #bbf7d0;
     }
     * { box-sizing: border-box; }
     body {
@@ -60,16 +65,26 @@
       color: #166534;
     }
     h1 { margin: 0 0 6px; font-size: 1.55rem; }
-    .sub { margin: 0; opacity: 0.94; font-size: 0.92rem; }
+    .sub { margin: 0; opacity: 0.95; font-size: 0.95rem; font-weight: 600; }
     .hours-line {
       margin-top: 10px;
       font-size: 0.88rem;
-      background: rgba(0,0,0,0.18);
+      background: rgba(0,0,0,0.2);
       padding: 8px 12px;
       border-radius: 10px;
       display: inline-block;
     }
     main { padding: 18px 0 40px; }
+    .welcome-letter {
+      background: var(--welcome-bg);
+      border: 1.5px solid var(--welcome-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .welcome-letter h2 { margin: 0 0 8px; color: #0f4c2f; font-size: 1.15rem; }
+    .welcome-letter p { margin: 0 0 8px; font-size: 0.94rem; }
+    .welcome-letter p:last-child { margin-bottom: 0; font-weight: 700; color: #157347; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -90,6 +105,7 @@
       border-radius: 10px;
       font-size: 0.95rem;
       font-family: inherit;
+      background: #fff;
     }
     button {
       border: 0;
@@ -110,8 +126,25 @@
       border-radius: 12px;
       padding: 12px;
     }
+    .info-box {
+      margin-top: 10px;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-ink);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.92rem;
+    }
     .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
     .check-row input { width: auto; margin: 0; }
+    .preview-img {
+      margin-top: 8px;
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: none;
+    }
     .admin-only { display: none; }
     .admin-bar {
       background: #13211a;
@@ -124,98 +157,153 @@
     th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
     .muted { color: var(--muted); font-size: 0.85rem; }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .feedback-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      background: #fafcfb;
+    }
+    .feedback-item img {
+      margin-top: 8px;
+      max-width: 240px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
       <div class="top-row">
-        <span class="badge">ሀዋሳ • ዲጂታል ሱቅ</span>
-        <span class="status-pill" id="liveClock">ሰዓት በመጫን ላይ...</span>
+        <span class="badge">📍 ሀዋሳ • 🛒 ዲጂታል ሱቅ</span>
+        <span class="status-pill" id="liveClock">🕒 ሰዓት በመጫን ላይ...</span>
       </div>
-      <h1>አድማስ ሱቅ</h1>
-      <p class="sub">ቀጥታ ትዕዛዝ በWhatsApp እና ፈጣን አገልግሎት</p>
-      <div class="hours-line">ክፍት ሰዓት፡ ጠዋት 1:00 – ማታ 3:30 (በየቀኑ)</div>
+      <h1>🛒 አድማስ ሱቅ</h1>
+      <p class="sub">✨ መልካም መስተንግዶ ጋ • 📲 ቀጥታ ትዕዛዝ በWhatsApp</p>
+      <div class="hours-line">
+        🏪 የሱቅ ሰዓት፡ 1:00 – 3:30 • ☕ Coffee Atoote (Wolamanuel Dubale Road)፡ ሰኞ–ቅዳሜ 2:00 – ማታ 4:00፣ እሁድ 6:00 – ማታ 6:00
+      </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="grid">
+    <section class="welcome-letter">
+      <h2>💌 እንኳን ደህና መጡ — Welcome Letter</h2>
+      <p>
+        ውድ የ<strong>አድማስ ሱቅ</strong> እና የ<strong>☕ Coffee Atoote</strong> (Wolamanuel Dubale Road) ደንበኞቻችን፣ ወደ ዲጂታል አገልግሎታችን ስለመጡ ከልብ እናመሰግናለን። የዕለት ተዕለት የሱቅ ግብይትዎን እና የቡና ጊዜዎን ፈጣን፣ ግልጽ እና ምቹ ለማድረግ ይህንን ገጽ አዘጋጅተናል።
+      </p>
+      <p>
+        ትዕዛዝዎን በቀጥታ በWhatsApp ይላኩ፣ በ📱 ቴሌብር ወይም በ🏦 CBE ባንክ ሲከፍሉ የማረጋገጫ ስክሪንሾት ያያይዙ፣ እና አስተያየትዎን ያጋሩን።
+      </p>
+      <p>✨ መልካም መስተንግዶ ጋ!</p>
+    </section>
+
+    <div class="info-box">
+      💳 <strong>የክፍያ አድራሻዎች：</strong> 📱 ቴሌብር：<strong>0934267855</strong> • 🏦 CBE አካውንት：<strong>10004355476464</strong>
+    </div>
+
+    <div class="grid" style="margin-top:14px;">
       <section class="card">
-        <h2>ትዕዛዝ ማስተላለፊያ</h2>
+        <h2>🛍️ ትዕዛዝ ማስተላለፊያ</h2>
         <form id="orderForm">
-          <label for="customerName">የደንበኛ ስም</label>
+          <label for="customerName">👤 የደንበኛ ስም</label>
           <input id="customerName" required placeholder="ስም ያስገቡ" />
 
-          <label for="items">የሚፈለጉ እቃዎች / ብዛት</label>
-          <textarea id="items" rows="3" required placeholder="ለምሳሌ፡ 2 ዘይት፣ 1 ስኳር"></textarea>
+          <label for="items">🧺 የሚፈለጉ እቃዎች / ብዛት</label>
+          <textarea id="items" rows="3" required placeholder="ለምሳሌ፡ 2 ዘይት፣ 1 ስኳር፣ ☕ ቡና"></textarea>
 
-          <label for="amount">ጠቅላላ ዋጋ (ብር)</label>
+          <label for="amount">💰 ጠቅላላ ዋጋ (ብር)</label>
           <input id="amount" type="number" min="0" step="0.01" required placeholder="0" />
 
-          <label for="paymentMethod">የክፍያ አይነት</label>
+          <label for="paymentMethod">💳 የክፍያ አይነት</label>
           <select id="paymentMethod">
-            <option value="ጥሬ ገንዘብ">ጥሬ ገንዘብ</option>
-            <option value="ቴሌብር / ባንክ">ቴሌብር / ባንክ</option>
-            <option value="ዱቤ">ዱቤ</option>
+            <option value="📱 ቴሌብር (0934267855)">📱 ቴሌብር (0934267855)</option>
+            <option value="🏦 CBE ባንክ (10004355476464)">🏦 CBE ባንክ (10004355476464)</option>
+            <option value="💵 ጥሬ ገንዘብ">💵 ጥሬ ገንዘብ</option>
+            <option value="📒 ዱቤ">📒 ዱቤ</option>
           </select>
 
           <div class="verify-box">
             <label class="check-row">
               <input type="checkbox" id="paymentVerified" required />
-              <span>የክፍያ ማረጋገጫ ሳጥን፡ ክፍያውን / ሁኔታውን አረጋግጫለሁ</span>
+              <span>✅ የክፍያ ማረጋገጫ ሳጥን፡ ክፍያውን / ሁኔታውን አረጋግጫለሁ</span>
             </label>
           </div>
 
-          <button type="submit" class="btn-primary">ትዕዛዝ ላክ (WhatsApp)</button>
+          <button type="submit" class="btn-primary">📲 ትዕዛዝ ላክ (WhatsApp)</button>
         </form>
       </section>
 
       <section class="card">
-        <h2>የአድሚን መግቢያ (Fikadu)</h2>
-        <p class="muted">የቀን ሽያጭ መዝገብ እና የዱቤ መዝገብ ለማየት PIN ያስገቡ።</p>
-        <label for="adminPin">PIN</label>
-        <input id="adminPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
-        <div class="row-actions">
-          <button type="button" class="btn-dark" id="loginBtn">ግባ</button>
-          <button type="button" class="btn-soft admin-only" id="logoutBtn">ውጣ</button>
-        </div>
-        <p id="adminMsg" class="muted"></p>
+        <h2>📸 ስክሪንሾት መላኪያ እና 💬 ፊድባክ</h2>
+        <p class="muted">ደንበኛው ከተጠቀመ በኋላ የክፍያ/የትዕዛዝ ስክሪንሾት ማያያዝ እና አስተያየት መስጠት ይችላል።</p>
+        <form id="feedbackForm">
+          <label for="fbName">👤 ስም (አማራጭ)</label>
+          <input id="fbName" placeholder="ለምሳሌ፡ ደንበኛ" />
+
+          <label for="fbScreenshot">🖼️ ስክሪንሾት ምረጥ</label>
+          <input id="fbScreenshot" type="file" accept="image/*" />
+          <img id="fbPreview" class="preview-img" alt="የስክሪንሾት ቅድመ እይታ" />
+
+          <label for="fbText">✍️ ፊድባክ / አስተያየት</label>
+          <textarea id="fbText" rows="3" required placeholder="አገልግሎቱን እንዴት አገኙት?"></textarea>
+
+          <button type="submit" class="btn-soft" style="width:100%; margin-top:12px;">💾 ፊድባክ እና ስክሪንሾት አስቀምጥ</button>
+          <p id="fbMsg" class="muted"></p>
+        </form>
       </section>
     </div>
 
+    <section class="card" style="margin-top:14px;">
+      <h2>🔐 የአድሚን መግቢያ (Fikadu)</h2>
+      <p class="muted">የቀን ሽያጭ መዝገብ፣ የዱቤ መዝገብ እና የደንበኞች ስክሪንሾት/ፊድባክ ለማየት PIN ያስገቡ።</p>
+      <label for="adminPin">🔑 PIN</label>
+      <input id="adminPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="max-width:240px;" />
+      <div class="row-actions">
+        <button type="button" class="btn-dark" id="loginBtn">🔓 ግባ</button>
+        <button type="button" class="btn-soft admin-only" id="logoutBtn">🚪 ውጣ</button>
+      </div>
+      <p id="adminMsg" class="muted"></p>
+    </section>
+
     <section class="card admin-only" id="adminPanel" style="margin-top:14px;">
       <div class="admin-bar">
-        <strong>አድሚን፡ Fikadu</strong> — የቀን ሽያጭና የዱቤ መዝገብ
+        <strong>🛡️ አድሚን፡ Fikadu</strong> — 📊 የቀን ሽያጭ፣ 📒 የዱቤ መዝገብ እና 💬 ፊድባክ
       </div>
 
-      <h2 style="margin-top:14px;">የቀን ሽያጭ መዝገብ</h2>
+      <h2 style="margin-top:14px;">📊 የቀን ሽያጭ መዝገብ</h2>
       <table>
         <thead>
-          <tr><th>ሰዓት</th><th>ደንበኛ</th><th>እቃዎች</th><th>ዋጋ</th><th>ክፍያ</th></tr>
+          <tr><th>🕒 ሰዓት</th><th>👤 ደንበኛ</th><th>🧺 እቃዎች</th><th>💰 ዋጋ</th><th>💳 ክፍያ</th></tr>
         </thead>
         <tbody id="salesBody"></tbody>
       </table>
 
-      <h2 style="margin-top:18px;">የዱቤ መዝገብ</h2>
+      <h2 style="margin-top:18px;">📒 የዱቤ መዝገብ</h2>
       <table>
         <thead>
-          <tr><th>ደንበኛ</th><th>እቃዎች</th><th>ብር</th><th>ሁኔታ</th></tr>
+          <tr><th>👤 ደንበኛ</th><th>🧺 እቃዎች</th><th>💰 ብር</th><th>📌 ሁኔታ</th></tr>
         </thead>
         <tbody id="creditBody"></tbody>
       </table>
+
+      <h2 style="margin-top:18px;">🖼️ የተቀመጡ ስክሪንሾቶች እና 💬 ፊድባክ</h2>
+      <div id="feedbackList"></div>
     </section>
   </main>
 
   <script>
     const WHATSAPP_NUMBER = "251951327812";
     const ADMIN_PIN = "2345";
-    const STORAGE_KEY = "adimas_hawassa_records_v1";
+    const STORAGE_KEY = "adimas_hawassa_records_v4";
+    const FB_KEY = "adimas_hawassa_feedback_v3";
 
     function updateClock() {
       const now = new Date();
       document.getElementById("liveClock").textContent =
-        now.toLocaleTimeString("am-ET", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        "🕒 " + now.toLocaleTimeString("am-ET", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     }
     updateClock();
     setInterval(updateClock, 1000);
@@ -232,19 +320,80 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     }
 
+    function loadFeedback() {
+      try {
+        return JSON.parse(localStorage.getItem(FB_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveFeedback(list) {
+      localStorage.setItem(FB_KEY, JSON.stringify(list));
+    }
+
     function renderTables() {
       const data = loadRecords();
       const salesBody = document.getElementById("salesBody");
       const creditBody = document.getElementById("creditBody");
+      const fbListEl = document.getElementById("feedbackList");
 
       salesBody.innerHTML = data.sales.length
         ? data.sales.map(r => `<tr><td>${r.time}</td><td>${r.name}</td><td>${r.items}</td><td>${r.amount}</td><td>${r.method}</td></tr>`).join("")
         : `<tr><td colspan="5" class="muted">ምንም ሽያጭ አልተመዘገበም</td></tr>`;
 
       creditBody.innerHTML = data.credits.length
-        ? data.credits.map(r => `<tr><td>${r.name}</td><td>${r.items}</td><td>${r.amount}</td><td>ያልተከፈለ</td></tr>`).join("")
+        ? data.credits.map(r => `<tr><td>${r.name}</td><td>${r.items}</td><td>${r.amount}</td><td>⏳ ያልተከፈለ</td></tr>`).join("")
         : `<tr><td colspan="4" class="muted">ምንም ዱቤ የለም</td></tr>`;
+
+      const fbs = loadFeedback();
+      fbListEl.innerHTML = fbs.length
+        ? fbs.map(f => `
+            <div class="feedback-item">
+              <strong>👤 ${f.name || "ደንበኛ"}</strong> <span class="muted">• 🕒 ${f.time}</span>
+              <p style="margin:6px 0 0;">${f.text}</p>
+              ${f.image ? `<img src="${f.image}" alt="ስክሪንሾት" />` : ""}
+            </div>
+          `).join("")
+        : `<p class="muted">ምንም ፊድባክ አልተቀመጠም።</p>`;
     }
+
+    const fbInput = document.getElementById("fbScreenshot");
+    const fbPreview = document.getElementById("fbPreview");
+    let currentImageData = "";
+
+    fbInput.addEventListener("change", () => {
+      const file = fbInput.files && fbInput.files[0];
+      if (!file) {
+        currentImageData = "";
+        fbPreview.style.display = "none";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        currentImageData = String(reader.result || "");
+        fbPreview.src = currentImageData;
+        fbPreview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("feedbackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fbName").value.trim() || "ደንበኛ";
+      const text = document.getElementById("fbText").value.trim();
+      const time = new Date().toLocaleString([], { hour: "2-digit", minute: "2-digit" });
+
+      const fbs = loadFeedback();
+      fbs.unshift({ name, text, image: currentImageData, time });
+      saveFeedback(fbs);
+
+      document.getElementById("fbMsg").textContent = "✅ ፊድባክ እና ስክሪንሾት ተቀምጧል። አመሰግናለሁ!";
+      e.target.reset();
+      currentImageData = "";
+      fbPreview.style.display = "none";
+      renderTables();
+    });
 
     document.getElementById("orderForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -256,14 +405,14 @@
 
       const data = loadRecords();
       data.sales.unshift({ time, name, items, amount, method });
-      if (method === "ዱቤ") {
+      if (method.includes("ዱቤ")) {
         data.credits.unshift({ name, items, amount });
       }
       saveRecords(data);
       renderTables();
 
       const msg = encodeURIComponent(
-        `አድማስ ሱቅ (ሀዋሳ) - አዲስ ትዕዛዝ\nደንበኛ: ${name}\nእቃዎች: ${items}\nዋጋ: ${amount} ብር\nክፍያ: ${method}\nማረጋገጫ: ተረጋግጧል`
+        `🛒 አድማስ ሱቅ (ሀዋሳ) - አዲስ ትዕዛዝ\n👤 ደንበኛ: ${name}\n🧺 እቃዎች: ${items}\n💰 ዋጋ: ${amount} ብር\n💳 ክፍያ: ${method}\n📱 ቴሌብር: 0934267855 | 🏦 CBE አካውንት: 10004355476464\n✅ ማረጋገጫ: ተረጋግጧል`
       );
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
       e.target.reset();
@@ -274,19 +423,18 @@
       const msg = document.getElementById("adminMsg");
       if (pin === ADMIN_PIN) {
         document.querySelectorAll(".admin-only").forEach(el => el.style.display = "block");
-        msg.textContent = "እንኳን ደህና መጡ Fikadu።";
+        msg.textContent = "✅ እንኳን ደህና መጡ Fikadu።";
         renderTables();
       } else {
-        msg.textContent = "የተሳሳተ PIN ነው።";
+        msg.textContent = "❌ የተሳሳተ PIN ነው።";
       }
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
       document.querySelectorAll(".admin-only").forEach(el => el.style.display = "none");
       document.getElementById("adminPin").value = "";
-      document.getElementById("adminMsg").textContent = "ወጥተዋል።";
+      document.getElementById("adminMsg").textContent = "🚪 ወጥተዋል።";
     });
   </script>
 </body>
 </html>
-      
