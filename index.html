@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>አድማስ ሱቅ — ሀዋሳ | ከእንጀራ/ምግብ ውጪ ሁሉም ዕቃዎች</title>
+  <style>
+    :root {
+      --bg: #f5f7f6;
+      --card: #ffffff;
+      --ink: #13211a;
+      --muted: #54665d;
+      --accent: #157347;
+      --accent-soft: #e6f4ec;
+      --border: #dce5e0;
+      --danger-bg: #fff1f2;
+      --danger-border: #fecdd3;
+      --danger-ink: #9f1239;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-ink: #92400e;
+      --info-bg: #eff6ff;
+      --info-border: #bfdbfe;
+      --info-ink: #1e40af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f4c2f, #1c8552);
+      color: #fff;
+      padding: 22px 16px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 12px; }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .status-open { background: #dcfce7; color: #166534; }
+    .status-closed { background: #fef3c7; color: #92400e; }
+    h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    .sub { margin: 0; opacity: 0.94; font-size: 0.92rem; }
+    .hours-line {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      background: rgba(0,0,0,0.18);
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .alert-box {
+      margin-top: 16px;
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      color: var(--danger-ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .alert-title { font-weight: 800; font-size: 1rem; margin: 0 0 6px; }
+    .alert-box ul { margin: 6px 0 8px 18px; padding: 0; font-size: 0.9rem; }
+    .alert-footer { font-size: 0.85rem; font-weight: 700; }
+
+    .verify-box {
+      margin-top: 14px;
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .verify-box h3 { margin: 0 0 8px; font-size: 0.98rem; }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+    .verify-status {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .verify-ok { background: #dcfce7; color: #166534; }
+    .verify-wait { background: #fee2e2; color: #991b1b; }
+
+    .admin-only { display: none; }
+    .admin-bar {
+      background: #13211a;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-top: 14px;
