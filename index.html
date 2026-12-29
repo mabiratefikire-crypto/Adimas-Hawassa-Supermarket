@@ -1,15 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="am">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>አድማስ ሱቅ — ሀዋሳ | ከእንጀራ/ምግብ ውጪ ሁሉም ዕቃዎች</title>
+  <title>አድማስ ሱቅ | ሀዋሳ</title>
   <style>
     :root {
       --bg: #f5f7f6;
       --card: #ffffff;
       --ink: #13211a;
-      --muted: #54665d;
+      --muted: #50665d;
       --accent: #157347;
       --accent-soft: #e6f4ec;
       --border: #dce5e0;
@@ -19,9 +20,6 @@
       --warn-bg: #fffbeb;
       --warn-border: #fde68a;
       --warn-ink: #92400e;
-      --info-bg: #eff6ff;
-      --info-border: #bfdbfe;
-      --info-ink: #1e40af;
     }
     * { box-sizing: border-box; }
     body {
@@ -58,9 +56,9 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
+      background: #dcfce7;
+      color: #166534;
     }
-    .status-open { background: #dcfce7; color: #166534; }
-    .status-closed { background: #fef3c7; color: #92400e; }
     h1 { margin: 0 0 6px; font-size: 1.55rem; }
     .sub { margin: 0; opacity: 0.94; font-size: 0.92rem; }
     .hours-line {
@@ -71,56 +69,224 @@
       border-radius: 10px;
       display: inline-block;
     }
-
-    .alert-box {
-      margin-top: 16px;
-      background: var(--danger-bg);
-      border: 1.5px solid var(--danger-border);
-      color: var(--danger-ink);
-      border-radius: 14px;
-      padding: 14px 16px;
+    main { padding: 18px 0 40px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
     }
-    .alert-title { font-weight: 800; font-size: 1rem; margin: 0 0 6px; }
-    .alert-box ul { margin: 6px 0 8px 18px; padding: 0; font-size: 0.9rem; }
-    .alert-footer { font-size: 0.85rem; font-weight: 700; }
-
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    h2 { margin: 0 0 10px; font-size: 1.1rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; width: 100%; margin-top: 12px; }
+    .btn-dark { background: #13211a; color: #fff; }
+    .btn-soft { background: var(--accent-soft); color: var(--accent); }
     .verify-box {
-      margin-top: 14px;
+      margin-top: 12px;
       background: var(--warn-bg);
       border: 1.5px solid var(--warn-border);
       color: var(--warn-ink);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 12px;
+      padding: 12px;
     }
-    .verify-box h3 { margin: 0 0 8px; font-size: 0.98rem; }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 6px 0;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .check-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-    }
-    .verify-status {
-      margin-top: 8px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      padding: 6px 10px;
-      border-radius: 8px;
-      display: inline-block;
-    }
-    .verify-ok { background: #dcfce7; color: #166534; }
-    .verify-wait { background: #fee2e2; color: #991b1b; }
-
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+    .check-row input { width: auto; margin: 0; }
     .admin-only { display: none; }
     .admin-bar {
       background: #13211a;
       color: #fff;
-      padding: 10px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       margin-top: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.88rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-row">
+        <span class="badge">ሀዋሳ • ዲጂታል ሱቅ</span>
+        <span class="status-pill" id="liveClock">ሰዓት በመጫን ላይ...</span>
+      </div>
+      <h1>አድማስ ሱቅ</h1>
+      <p class="sub">ቀጥታ ትዕዛዝ በWhatsApp እና ፈጣን አገልግሎት</p>
+      <div class="hours-line">ክፍት ሰዓት፡ ጠዋት 1:00 – ማታ 3:30 (በየቀኑ)</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <section class="card">
+        <h2>ትዕዛዝ ማስተላለፊያ</h2>
+        <form id="orderForm">
+          <label for="customerName">የደንበኛ ስም</label>
+          <input id="customerName" required placeholder="ስም ያስገቡ" />
+
+          <label for="items">የሚፈለጉ እቃዎች / ብዛት</label>
+          <textarea id="items" rows="3" required placeholder="ለምሳሌ፡ 2 ዘይት፣ 1 ስኳር"></textarea>
+
+          <label for="amount">ጠቅላላ ዋጋ (ብር)</label>
+          <input id="amount" type="number" min="0" step="0.01" required placeholder="0" />
+
+          <label for="paymentMethod">የክፍያ አይነት</label>
+          <select id="paymentMethod">
+            <option value="ጥሬ ገንዘብ">ጥሬ ገንዘብ</option>
+            <option value="ቴሌብር / ባንክ">ቴሌብር / ባንክ</option>
+            <option value="ዱቤ">ዱቤ</option>
+          </select>
+
+          <div class="verify-box">
+            <label class="check-row">
+              <input type="checkbox" id="paymentVerified" required />
+              <span>የክፍያ ማረጋገጫ ሳጥን፡ ክፍያውን / ሁኔታውን አረጋግጫለሁ</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary">ትዕዛዝ ላክ (WhatsApp)</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>የአድሚን መግቢያ (Fikadu)</h2>
+        <p class="muted">የቀን ሽያጭ መዝገብ እና የዱቤ መዝገብ ለማየት PIN ያስገቡ።</p>
+        <label for="adminPin">PIN</label>
+        <input id="adminPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+        <div class="row-actions">
+          <button type="button" class="btn-dark" id="loginBtn">ግባ</button>
+          <button type="button" class="btn-soft admin-only" id="logoutBtn">ውጣ</button>
+        </div>
+        <p id="adminMsg" class="muted"></p>
+      </section>
+    </div>
+
+    <section class="card admin-only" id="adminPanel" style="margin-top:14px;">
+      <div class="admin-bar">
+        <strong>አድሚን፡ Fikadu</strong> — የቀን ሽያጭና የዱቤ መዝገብ
+      </div>
+
+      <h2 style="margin-top:14px;">የቀን ሽያጭ መዝገብ</h2>
+      <table>
+        <thead>
+          <tr><th>ሰዓት</th><th>ደንበኛ</th><th>እቃዎች</th><th>ዋጋ</th><th>ክፍያ</th></tr>
+        </thead>
+        <tbody id="salesBody"></tbody>
+      </table>
+
+      <h2 style="margin-top:18px;">የዱቤ መዝገብ</h2>
+      <table>
+        <thead>
+          <tr><th>ደንበኛ</th><th>እቃዎች</th><th>ብር</th><th>ሁኔታ</th></tr>
+        </thead>
+        <tbody id="creditBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = "251951327812";
+    const ADMIN_PIN = "2345";
+    const STORAGE_KEY = "adimas_hawassa_records_v1";
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("liveClock").textContent =
+        now.toLocaleTimeString("am-ET", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function loadRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { sales: [], credits: [] };
+      } catch {
+        return { sales: [], credits: [] };
+      }
+    }
+
+    function saveRecords(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function renderTables() {
+      const data = loadRecords();
+      const salesBody = document.getElementById("salesBody");
+      const creditBody = document.getElementById("creditBody");
+
+      salesBody.innerHTML = data.sales.length
+        ? data.sales.map(r => `<tr><td>${r.time}</td><td>${r.name}</td><td>${r.items}</td><td>${r.amount}</td><td>${r.method}</td></tr>`).join("")
+        : `<tr><td colspan="5" class="muted">ምንም ሽያጭ አልተመዘገበም</td></tr>`;
+
+      creditBody.innerHTML = data.credits.length
+        ? data.credits.map(r => `<tr><td>${r.name}</td><td>${r.items}</td><td>${r.amount}</td><td>ያልተከፈለ</td></tr>`).join("")
+        : `<tr><td colspan="4" class="muted">ምንም ዱቤ የለም</td></tr>`;
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const items = document.getElementById("items").value.trim();
+      const amount = document.getElementById("amount").value.trim();
+      const method = document.getElementById("paymentMethod").value;
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      const data = loadRecords();
+      data.sales.unshift({ time, name, items, amount, method });
+      if (method === "ዱቤ") {
+        data.credits.unshift({ name, items, amount });
+      }
+      saveRecords(data);
+      renderTables();
+
+      const msg = encodeURIComponent(
+        `አድማስ ሱቅ (ሀዋሳ) - አዲስ ትዕዛዝ\nደንበኛ: ${name}\nእቃዎች: ${items}\nዋጋ: ${amount} ብር\nክፍያ: ${method}\nማረጋገጫ: ተረጋግጧል`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
+      e.target.reset();
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const pin = document.getElementById("adminPin").value.trim();
+      const msg = document.getElementById("adminMsg");
+      if (pin === ADMIN_PIN) {
+        document.querySelectorAll(".admin-only").forEach(el => el.style.display = "block");
+        msg.textContent = "እንኳን ደህና መጡ Fikadu።";
+        renderTables();
+      } else {
+        msg.textContent = "የተሳሳተ PIN ነው።";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      document.querySelectorAll(".admin-only").forEach(el => el.style.display = "none");
+      document.getElementById("adminPin").value = "";
+      document.getElementById("adminMsg").textContent = "ወጥተዋል።";
+    });
+  </script>
+</body>
+</html>
+      
